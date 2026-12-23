@@ -125,8 +125,16 @@ function initDropdowns() {
   });
 }
 
+// ---- Hinweisleiste (z. B. Betriebsurlaub): ab data-hide-from ausblenden ----
+function initNoticeBar() {
+  const bar = document.querySelector('.notice-bar[data-hide-from]');
+  if (!bar) return;
+  if (new Date() >= new Date(bar.dataset.hideFrom + 'T00:00:00')) bar.hidden = true;
+}
+
 // ---- Init all ----
 document.addEventListener('DOMContentLoaded', () => {
+  initNoticeBar();
   initFadeIn();
   initCookie();
   initMobileNav();
